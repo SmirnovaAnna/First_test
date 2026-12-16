@@ -2,17 +2,20 @@ package ru.bulgakov.qa;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import com.codeborne.selenide.Configuration;
 import ru.bulgakov.pages.WelcomePage;
 import ru.bulgakov.pages.YandexSearchPage;
+import ru.bulgakov.pages.MainPage;
+import org.junit.jupiter.api.AfterEach;
 
 public class SearchTest {
+    @AfterEach
+    void tearDown() {
+        closeWebDriver();
+    }
     // проверка цены
-     /*@Test
+     @Test
      @DisplayName("Проверить, что цена обучения 47 000 р")
      @Tag("POSITIVE")
     void mentoringPriceShouldBe47000Test() {
@@ -21,16 +24,20 @@ public class SearchTest {
          open("https://ya.ru/", YandexSearchPage.class)
                  .search("bulgakov qa")
                  .submit()
-                 .closeDefaultBrowserSelectWindow()
-                 .openLink("ivanbulgakovqa.ru")
-                 .clickPrice()
-                 .checkPageIsLoaded()
-                 .checkPrice("₽ 47 000.00");
+                 .closePopupsIfAppeared()
+                 .openLink("ivanbulgakovqa.ru");
+                 switchTo().window(1);
 
-    }*/
+                 new WelcomePage()
+                .clickPrice()
+                .checkPageIsLoaded()
+                .checkPrice("₽ 47 000.00");
+
+
+    }
     //для Википедии
     @Test
-    void MyFirstTest ()
+    void wikipediaArticleShouldOpenFromYandex ()
     {
         /*
         * Тест - кейс
@@ -45,9 +52,14 @@ public class SearchTest {
         open("https://ya.ru/", YandexSearchPage.class)
                 .search("Википедия")
                 .submit()
-                .closeDefaultBrowserSelectWindow()
-                .openLink("ru.wikipedia.org")
-                .checkAutoTests();
+                .closePopupsIfAppeared()
+                .openLink("ru.wikipedia.org");
+                 switchTo().window(1);
+
+                 new MainPage()
+                         .search("Автоматизированное тестирование") // <-- добавили ввод текста
+                         .chooseSuggestion("Автоматизированное тестирование")
+                         .checkTitle("Автоматизированное тестирование");
 
     }
 }
