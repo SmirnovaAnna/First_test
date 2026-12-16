@@ -1,7 +1,10 @@
 package ru.bulgakov.pages;
 import java.time.Duration;
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.exactText;
 import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 
 public class PaymentPage {
 
@@ -12,7 +15,7 @@ public class PaymentPage {
     }
     // Проверяем цену
     public PaymentPage checkPrice(String expectedPrice) {
-        $("h3[class*='price']").shouldHave(text(expectedPrice));
+        $$("h3[class*='price']").filterBy(visible).first().shouldHave(exactText(expectedPrice));
         return this;
     }
 }
