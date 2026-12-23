@@ -12,8 +12,10 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.3")
 
     // Source: https://mvnrepository.com/artifact/com.codeborne/selenide
-    implementation("com.codeborne:selenide:7.13.0")
-    implementation(kotlin("stdlib-jdk8"))
+    testImplementation("com.codeborne:selenide:7.13.0")
+    testImplementation(kotlin("stdlib-jdk8"))
+    testImplementation("net.datafaker:datafaker:2.5.3")
+
 
 }
 

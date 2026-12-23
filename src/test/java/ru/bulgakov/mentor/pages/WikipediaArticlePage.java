@@ -1,5 +1,4 @@
-package ru.bulgakov.pages;
-import com.codeborne.selenide.Configuration;
+package ru.bulgakov.mentor.pages;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;

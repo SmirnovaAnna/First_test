@@ -1,12 +1,12 @@
-package ru.bulgakov.qa;
+package ru.bulgakov.mentor.qa;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Selenide.*;
 import com.codeborne.selenide.Configuration;
-import ru.bulgakov.pages.WelcomePage;
-import ru.bulgakov.pages.YandexSearchPage;
-import ru.bulgakov.pages.MainPage;
+import ru.bulgakov.mentor.pages.WelcomePage;
+import ru.bulgakov.mentor.pages.YandexSearchPage;
+import ru.bulgakov.mentor.pages.MainPage;
 import org.junit.jupiter.api.AfterEach;
 
 public class SearchTest {

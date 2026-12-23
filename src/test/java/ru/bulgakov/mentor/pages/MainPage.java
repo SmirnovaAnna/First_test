@@ -1,8 +1,7 @@
-package ru.bulgakov.pages;
+package ru.bulgakov.mentor.pages;
 import com.codeborne.selenide.SelenideElement;
-import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
