@@ -1,14 +1,21 @@
 package ru.bulgakov.webshop.test;
+import io.qameta.allure.Link;
+import io.qameta.allure.Owner;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import net.datafaker.Faker;
+import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.steps.AuthSteps;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static ru.bulgakov.webshop.config.Config.WEB_SHOP_URL;
 import ru.bulgakov.webshop.pages.WsCartPage;
 
-public class CartTest {
+public class CartTest extends TestBase {
     private static final Faker faker = new Faker();
     private final AuthSteps authSteps = new AuthSteps();
 
@@ -18,12 +25,18 @@ public class CartTest {
 
     }
 
+    @DisplayName("Добавление продукта в корзину")
+    @Tag("cart")
+    @Tag("positive")
+    @Severity(SeverityLevel.BLOCKER)
+    @Owner("a.smirnova")
+    @Link(name = "TASK-122", url = "https://...")
     @Test
     void addItemToCardTest()
     {
         open (WEB_SHOP_URL, WsCartPage.class);
         WsCartPage page = new WsCartPage()
-        .openComputersCategory()
+                .openComputersCategory()
                 .openDesktopsCategory()
                 .openFirstProduct()
                 .selectProcessor(0); //// index 0 = slow, 1 = medium, 2 = fast
@@ -31,7 +44,7 @@ public class CartTest {
         String itemPrice =page.getItemPrice();
         String itemQuantity = "2";
 
-                page.setQuantity(itemQuantity)
+        page.setQuantity(itemQuantity)
                 .addToCart()
                 .checkCartQuantity(itemQuantity)
                 .openCart()
